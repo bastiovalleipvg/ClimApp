@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hora y Clima - Todo Chile</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background-overlay" id="bg-overlay"></div>
+    <div class="container fade-in">
+      <header>
+        <h1>Territorio Chileno</h1>
+        <p>Información en tiempo real de todo el país</p>
+
+        <div class="selector-container slide-down">
+          <label for="citySearch">Buscar ciudad, comuna o pueblo:</label>
+          <input
+            list="cityOptionsList"
+            id="citySearch"
+            class="glass-select"
+            placeholder="Ej. Isla de Pascua, Santiago..."
+            autocomplete="off"
+          />
+          <datalist id="cityOptionsList">
+            <!-- Cargado vía JS -->
+          </datalist>
+          <p
+            class="search-hint"
+            style="font-size: 0.8rem; margin-top: 5px; opacity: 0.7"
+          >
+            Escribe para buscar cualquier lugar de Chile. Las opciones
+            aparecerán abajo.
+          </p>
+        </div>
+      </header>
+
+      <main class="grid-container">
+        <!-- Tarjeta de Fecha y Hora -->
+        <section class="card glass-effect slide-up delay-1">
+          <div class="icon pulse-animation">🕒</div>
+          <h2>Hora Local - <span id="time-city-name">Santiago</span></h2>
+          <div class="time" id="time">--:--:--</div>
+          <div class="date" id="date">Cargando fecha...</div>
+          <div class="weather-details mt-2" id="timezone-info">
+            Zona Horaria: America/Santiago
+          </div>
+        </section>
+
+        <!-- Tarjeta de Clima Principal -->
+        <section class="card glass-effect slide-up delay-2">
+          <div class="icon float-animation" id="weather-icon">☁️</div>
+          <h2>Clima Actual</h2>
+          <div class="temp" id="temp">-- °C</div>
+          <div class="weather-desc highlight" id="weather-desc">
+            Cargando clima...
+          </div>
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-icon">💨</span>
+              <span class="weather-details" id="wind">-- km/h</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">💧</span>
+              <span class="weather-details" id="humidity">-- %</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tarjeta de Info Extra del Sol y UV -->
+        <section class="card glass-effect slide-up delay-3">
+          <div class="icon">☀️</div>
+          <h2>Sol y Radiación</h2>
+          <div class="details-list">
+            <div class="detail-row">
+              <span>🌅 Amanecer:</span> <strong id="sunrise">--:--</strong>
+            </div>
+            <div class="detail-row">
+              <span>🌇 Atardecer:</span> <strong id="sunset">--:--</strong>
+            </div>
+            <div class="detail-row">
+              <span>☢️ Índice UV:</span> <strong id="uv-index">--</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
